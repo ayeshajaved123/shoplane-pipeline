@@ -1,8 +1,8 @@
 # ShopLane Data Quality and Insights Pipeline
 
 Fictional Pakistani online store. Raw orders data goes in messy, clean data,
-charts and findings come out. Every step is written down so anyone can
-check the work and run it again.
+charts and findings come out. All steps are documented, so the work can be
+checked and rerun.
 
 ## Setup (first time only)
 
