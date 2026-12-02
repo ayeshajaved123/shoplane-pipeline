@@ -9,33 +9,58 @@ checked and rerun.
 Python 3.10 or newer is needed.
 
 1. Make a virtual environment
+
+```
 python -m venv .venv
+```
 
 2. Activate it
-Windows: .venv\Scripts\activate
+
+```
+Windows:   .venv\Scripts\activate
 Mac/Linux: source .venv/bin/activate
+```
 
 3. Install the packages
+
+```
 pip install -r requirements.txt
+```
 
 ## Run (in order)
 
 1. Clean the data (raw to clean, with a cleaning log)
+
+```
 python pipeline.py
+```
+
 Expected: last line says "done: 5120 raw rows to 4948 clean rows".
 New files: data/clean/orders_clean.csv and outputs/cleaning_log.csv.
 
 2. Make the charts and the quality report
+
+```
 python analysis.py
+```
+
 Expected: "wrote 4 charts to outputs/" and the 5 findings printed.
 New files: 4 PNG charts and outputs/quality_report.md.
 
 3. Run the tests
+
+```
 pytest -v
+```
+
 Expected: 4 passed.
 
 4. Open the dashboard (in a second terminal)
+
+```
 streamlit run app.py
+```
+
 Expected: the dashboard opens in the browser at http://localhost:8501.
 
 To check the notebook: open notebooks/eda.ipynb in VS Code or Jupyter
@@ -46,17 +71,19 @@ python pipeline.py again. You get the same output.
 
 ## Project structure
 
+```
 data/
-  raw/orders_raw.csv    # never edited, the source of truth
+  raw/orders_raw.csv      # never edited, the source of truth
   clean/orders_clean.csv  # made by pipeline.py (5120 to 4948 rows)
 outputs/
-  cleaning_log.csv      # one row per cleaning rule
-  quality_report.md     # issues, actions, findings, limitations
-  *.png                 # 4 charts
-pipeline.py             # extract, transform, load and validation
-analysis.py             # charts, findings and quality report
-app.py                  # Streamlit dashboard with filters
-tests/test_pipeline.py  # pytest tests for the cleaning rules
+  cleaning_log.csv        # one row per cleaning rule
+  quality_report.md       # issues, actions, findings, limitations
+  *.png                   # 4 charts
+pipeline.py               # extract, transform, load and validation
+analysis.py               # charts, findings and quality report
+app.py                    # Streamlit dashboard with filters
+tests/test_pipeline.py    # pytest tests for the cleaning rules
+```
 
 ## What was wrong with the raw data
 
