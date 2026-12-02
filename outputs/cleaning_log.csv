@@ -1,0 +1,11 @@
+step,rule,rows_before,rows_after,changed
+1,Drop duplicate order_id,5120,5000,120
+2,Standardise city names,5000,5000,0
+3,Standardise category names,5000,5000,0
+4,Parse unit_price to number,5000,5000,0
+5,Parse order_date (two formats),5000,5000,0
+6,Rating outside 1-5 set to NaN,5000,5000,0
+7,Drop rows missing customer_id,5000,4962,38
+8,Drop rows with quantity below 1,4962,4957,5
+9,Drop rows with missing unit_price,4957,4948,9
+10,Fill missing delivery_days with median,4948,4948,0
